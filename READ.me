@@ -1,0 +1,75 @@
+# ASCII Roguelike Dungeon Crawler
+
+A turn-based dungeon crawler that runs entirely in your terminal — written in
+**pure standard-library C++** with zero external dependencies. Procedurally
+generates a new dungeon every time you play.
+
+```
+=== ASCII Roguelike  |  Depth: 2 ===
+############################################################
+#..........#########......................#################
+#..........#.......#......................#...............#
+#....@.....#.......#.....g................#......$........#
+#..........#...r...#......................#...............#
+#..........#########......................#.......!.......#
+#...................######################................#
+#..................................o......................#
+############################################################
+
+HP: 18/23   ATK: 4   Gold: 27   Potions: 2
+Move: W/A/S/D   Drink potion: Q   Quit: X
+```
+
+## Features
+
+- **Procedural dungeons** — rooms and corridors generated randomly each level
+- **Turn-based combat** — bump into a monster to attack it
+- **Five monster tiers** — rats, goblins, skeletons, orcs, and trolls
+- **Monster AI** — enemies chase you when you're within sight
+- **Loot** — collect gold (`$`) and healing potions (`!`)
+- **Increasing difficulty** — descend the stairs (`>`) for a tougher level,
+  gaining max HP and attack each time
+- **Permadeath** — classic roguelike: when you die, the run is over
+
+## How to play
+
+| Key | Action |
+|-----|--------|
+| `W` `A` `S` `D` | Move up / left / down / right |
+| (move into a monster) | Attack it |
+| `Q` | Drink a healing potion |
+| `X` | Quit |
+
+Reach the stairs `>` to descend. Each new depth heals you fully but spawns
+more and stronger monsters. See how deep you can get!
+
+## Build and run
+
+No libraries to install — just a C++ compiler.
+
+```bash
+g++ -std=c++11 roguelike.cpp -o roguelike
+./roguelike
+```
+
+On Windows with g++:
+```bash
+g++ -std=c++11 roguelike.cpp -o roguelike.exe
+roguelike.exe
+```
+
+## How it works
+
+- **Map generation** places non-overlapping rectangular rooms, then connects
+  each new room to the previous one with L-shaped corridors.
+- **Monster pathfinding** uses a simple greedy step toward the player along the
+  axis with the larger distance — cheap but effective in tight dungeons.
+- **Difficulty scaling** ties monster count, HP, and damage to the current
+  dungeon depth.
+
+## Possible extensions
+
+- Field-of-view / fog of war so you only see explored tiles
+- A weapon/armor inventory
+- Ranged enemies or a boss on a milestone floor
+- Saving high scores to a file
